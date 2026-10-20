@@ -4,12 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Two Step Boot Camp — Two Step Collective</title>
-<meta name="description" content="Four Thursdays of Country Two Step in East Williamsburg, Oct 8–29. No experience necessary." />
+<meta name="description" content="Three weeks of Country Two Step in Brooklyn. Small classes, no experience necessary." />
 <!-- Link-preview card (iMessage, Instagram, Slack, etc.). Crawlers need
      absolute URLs, so these point at the live GitHub Pages address. -->
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Two Step Boot Camp" />
-<meta property="og:description" content="Four Thursdays of Country Two Step in East Williamsburg, Oct 8–29. No experience necessary." />
+<meta property="og:description" content="Three weeks of Country Two Step in Brooklyn. Small classes, no experience necessary." />
 <meta property="og:url" content="https://zackfish98.github.io/ZCompWorkshop/TwoStepBootCamp.html" />
 <meta property="og:image" content="https://zackfish98.github.io/ZCompWorkshop/media/bootcamp-preview.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -86,10 +86,14 @@
     align-items: flex-end;
     gap: 0.4rem;
   }
+  /* Long labels ("Private Lessons + Events?") wrap to two lines; right
+     alignment keeps them flush with the star strip like the short ones */
   .topic-btn {
     display: inline-flex;
     flex-direction: row-reverse;
     align-items: center;
+    text-align: right;
+    line-height: 1.25;
     gap: 0.55rem;
     background: none;
     border: 2px solid transparent;
@@ -158,16 +162,21 @@
   }
 
   /* ---------- Right: info panel ---------- */
+  /* Spans the full height beside the video so long topics fit; auto margins
+     center short ones but collapse to 0 when text overflows, keeping it
+     scrollable from the top (justify-content: center would clip it) */
   .info-panel {
-    align-self: center;
+    align-self: stretch;
     justify-self: start;
     width: min(300px, 100%);
-    height: 60%;
     box-sizing: border-box;
-    padding: 0.5rem 0;
+    padding: 0.75rem 0;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
+  }
+  .info-panel section {
+    margin-block: auto;
   }
   .info-panel .star-wrap {
     flex: 1;
@@ -228,8 +237,9 @@
     outline: 2px solid var(--coral);
     outline-offset: 2px;
   }
-  .info-panel address {
-    font-style: normal;
+  .playlist-link.email {
+    text-transform: none;
+    letter-spacing: 0.02em;
   }
 
   /* ---------- Below: full-width star strip + welcome copy ---------- */
@@ -332,6 +342,7 @@
     .topic-btn {
       border-color: var(--ink);
       flex-direction: row;
+      text-align: left;
       font-size: 0.8rem;
       padding: 0.4rem 0.9rem 0.4rem 0.7rem;
     }
@@ -373,12 +384,13 @@
   <main class="stage">
 
     <ul class="topics">
-      <li><button class="topic-btn" type="button" data-topic="gear" aria-pressed="false">Required gear</button></li>
-      <li><button class="topic-btn" type="button" data-topic="homework" aria-pressed="false">Homework</button></li>
-      <li><button class="topic-btn" type="button" data-topic="where" aria-pressed="false">Where</button></li>
+      <li><button class="topic-btn" type="button" data-topic="learn" aria-pressed="false">What You’ll Learn</button></li>
       <li><button class="topic-btn" type="button" data-topic="when" aria-pressed="false">When</button></li>
       <li><button class="topic-btn" type="button" data-topic="compensation" aria-pressed="false">Compensation</button></li>
-      <li><button class="topic-btn" type="button" data-topic="extra" aria-pressed="false">Extra curricular</button></li>
+      <li><button class="topic-btn" type="button" data-topic="gear" aria-pressed="false">Required gear</button></li>
+      <li><button class="topic-btn" type="button" data-topic="homework" aria-pressed="false">Homework</button></li>
+      <li><button class="topic-btn" type="button" data-topic="teacher" aria-pressed="false">Who’s Teaching?</button></li>
+      <li><button class="topic-btn" type="button" data-topic="private" aria-pressed="false">Private Lessons + Events?</button></li>
     </ul>
 
     <!-- Transparent-background video: Safari plays the HEVC .mov (its only
@@ -402,6 +414,22 @@
         </svg>
       </div>
 
+      <section data-topic="learn" hidden>
+        <h2>What You’ll Learn</h2>
+        <p>Two step is a series of a couple of core movements. It might only be a couple but it’s in the many ways that they relate that explodes the options possible. In the 3 weeks I want to focus on the core pieces of the dance that will make you feel able to do the dance and experiment with options to find your own style!</p>
+        <p>I keep the classes small and bundled together so you can have some catered attention in the beginning. Kinda like a nest before you fly!</p>
+      </section>
+
+      <section data-topic="when" hidden>
+        <h2>When</h2>
+        <p>2 hours once a week for 3 weeks! Typically 7–9 on Tuesdays or Thursdays depending.</p>
+      </section>
+
+      <section data-topic="compensation" hidden>
+        <h2>Compensation</h2>
+        <p>$30 per session! $90 total</p>
+      </section>
+
       <section data-topic="gear" hidden>
         <h2>Required gear</h2>
         <p>All one needs to bring are shoes that don’t grip. Cowboy boots are nothing different than a loafer when it comes to spinning. “Leather sole” is usually best but wear what makes you feel good and what you have.</p>
@@ -413,26 +441,15 @@
         <a class="playlist-link" href="https://open.spotify.com/playlist/22AEWAXf35c0AWh2F1xaXX" target="_blank" rel="noopener">Listen on Spotify <span aria-hidden="true">→</span></a>
       </section>
 
-      <section data-topic="where" hidden>
-        <h2>Where</h2>
-        <p>Be brave with me y’all. I’m trying a studio in East Williamsburg at</p>
-        <address><p>56 Bogart St, Suite #309<br />Brooklyn, NY 11206</p></address>
-        <p>I will have more details in terms of access when I know.</p>
+      <section data-topic="teacher" hidden>
+        <h2>Who’s Teaching?</h2>
+        <p>I’m Zach (the one in red)! A Texan who just got up here from Austin. I’ve been dancing for many years and teaching for a couple. People describe me as patient, caring and funny even. I think that makes for a great teacher for something that can feel really daunting in the beginning.</p>
       </section>
 
-      <section data-topic="when" hidden>
-        <h2>When</h2>
-        <p>It will be every Thursday from 7–9, starting October 8th and ending October 29th.</p>
-      </section>
-
-      <section data-topic="compensation" hidden>
-        <h2>Compensation</h2>
-        <p>Sliding scale $10-$30 per class. Anything is appreciated!</p>
-      </section>
-
-      <section data-topic="extra" hidden>
-        <h2>Extra curricular</h2>
-        <p>I scheduled this so one could go straight from here to a series of bars that are playing live on Thursday. There are also a number of shows on Tuesdays and Wednesdays. Check Skinny Dennis, Wild Horse, and Lucinda’s to start for shows. I’ll try to make a list.</p>
+      <section data-topic="private" hidden>
+        <h2>Private Lessons + Events?</h2>
+        <p>Yes I do, please message me for more details on what you’re thinking!</p>
+        <a class="playlist-link email" href="mailto:zacalewis@gmail.com">zacalewis@gmail.com <span aria-hidden="true">→</span></a>
       </section>
 
     </aside>
@@ -443,7 +460,7 @@
 
   <div class="welcome">
     <h1>Welcome to Two Step Boot Camp!</h1>
-    <p>Welcome to your first dip into the beautiful world we call Country Two Step. In 4 weeks I will teach you all one really needs to know to get out there and wiggle! No prior experience necessary, only an openness to learning by doing and accepting that feeling a little awkward is just part of the joy.</p>
+    <p>Welcome to your first dip into the beautiful world we call Country Two Step. In 3 weeks I will teach you all one really needs to know to get out there and wiggle! No prior experience necessary, only an openness to learning by doing and accepting that feeling a little awkward is just part of the joy.</p>
     <p class="sign-off">See y’all soon!</p>
   </div>
 
