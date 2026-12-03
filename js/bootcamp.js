@@ -31,10 +31,12 @@ buttons.forEach(btn => {
 // Google stamps every response with its own Timestamp column in the form's
 // response sheet, so no date has to be sent from here.
 const FORM_ID = "1FAIpQLSejNfHp7Ig7sCuAJOrRa9v9_f5AB5l8ergO9u1ORKt1_XadkQ";
-// The form field that holds the email/phone, as "entry.<number>". Get it from
-// the form's "Get pre-filled link". Until it is set, submitting opens the full
-// form instead so nobody is lost.
-const CONTACT_ENTRY = "";
+// Form fields, from the form's pre-filled link. The first is required on the
+// full form, so quick signups send "NA" there. An entry with "@" goes to the
+// email field, anything else to the phone field.
+const NAME_ENTRY = "entry.1619866073";
+const EMAIL_ENTRY = "entry.2080354822";
+const PHONE_ENTRY = "entry.1978791578";
 const FORM_VIEW = `https://docs.google.com/forms/d/e/${FORM_ID}/viewform?usp=header`;
 const FORM_POST = `https://docs.google.com/forms/d/e/${FORM_ID}/formResponse`;
 
@@ -68,11 +70,6 @@ if (quickForm) {
       return;
     }
 
-    if (!CONTACT_ENTRY) {
-      window.open(FORM_VIEW, "_blank", "noopener");
-      return;
-    }
-
     submit.disabled = true;
     setStatus("Sending…");
     try {
@@ -81,7 +78,10 @@ if (quickForm) {
       await fetch(FORM_POST, {
         method: "POST",
         mode: "no-cors",
-        body: new URLSearchParams({ [CONTACT_ENTRY]: value })
+        body: new URLSearchParams({
+          [NAME_ENTRY]: "NA",
+          [value.includes("@") ? EMAIL_ENTRY : PHONE_ENTRY]: value
+        })
       });
       quickForm.reset();
       setStatus("Got it, thank you! I’ll be in touch soon.");
