@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f8f3e8" />
 <title>Two Step Boot Camp — Two Step Collective</title>
 <meta name="description" content="Three weeks of Country Two Step in Brooklyn. Small classes, no experience necessary." />
 <!-- Link-preview card (iMessage, Instagram, Slack, etc.). Crawlers need
@@ -377,6 +378,183 @@
       background-position: calc(50% + mod(var(--video-w) / 2, 80px)) 0;
     }
   }
+
+  /* Phone-only blocks: hidden everywhere else */
+  .quick-signup,
+  .learn-more {
+    display: none;
+  }
+
+  /* ---------- Phones (follows the Figma mockup) ----------
+     One tile unit --t = 1/14 of the screen. The video is exactly 12 tiles
+     wide with a 1-tile star strip down each side, so the strips and the
+     horizontal strip line up on any phone width with no rounding. Topics
+     are no longer tabs: every section is listed in order under "Learn More"
+     so a visitor just keeps scrolling. */
+  @media (max-width: 639px) {
+    :root {
+      --t: calc(100vw / 14);
+      --strip: var(--t);
+      --video-w: calc(var(--t) * 12);
+    }
+    body {
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .star-strip-v {
+      display: block;
+      width: var(--t);
+      background-size: var(--t) calc(var(--t) * 2);
+    }
+    .video-box {
+      width: var(--video-w);
+      max-width: none;
+    }
+    .star-strip {
+      background-size: calc(var(--t) * 2) var(--t);
+      background-position: 0 0;
+    }
+
+    /* Welcome copy: same width as the video between the strips */
+    .welcome {
+      padding: 1.1rem var(--t) 0.9rem;
+    }
+    .welcome h1 {
+      font-size: 1.45rem;
+    }
+    .welcome p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .quick-signup {
+      order: 4;
+      display: block;
+      padding: 0.75rem var(--t) 0;
+      text-align: center;
+    }
+    .quick-signup form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem 0.6rem;
+    }
+    .quick-signup label {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .qs-field {
+      flex: 1 1 10rem;
+      display: flex;
+      min-width: 0;
+      background: var(--card-bg);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .qs-field:focus-within {
+      outline: 2px solid var(--coral);
+      outline-offset: 2px;
+    }
+    .qs-field input {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      box-sizing: border-box;
+      padding: 0 0.9rem;
+      border: 0;
+      background: none;
+      font-family: var(--sans);
+      font-size: 16px; /* 16px stops iOS Safari zooming in on focus */
+      color: var(--ink);
+      outline: none;
+    }
+    .qs-field input::placeholder {
+      color: var(--ink-soft);
+    }
+    .qs-field button {
+      -webkit-appearance: none;
+      appearance: none;
+      padding: 0;
+      width: 48px;
+      border: 0;
+      border-left: 2px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .qs-field button:disabled {
+      opacity: 0.5;
+    }
+    .qs-note {
+      margin: 0.6rem 0 0;
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+    .qs-status {
+      margin: 0.5rem 0 0;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .qs-status:empty {
+      display: none;
+    }
+    .qs-status a {
+      color: var(--ink);
+    }
+
+    .learn-more {
+      order: 5;
+      display: block;
+      margin: 0;
+      padding: 1.4rem var(--t) 0.5rem;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.4rem;
+    }
+
+    /* Every topic stays visible, in order */
+    .topics {
+      display: none;
+    }
+    .info-panel {
+      order: 6;
+      padding: 0.5rem var(--t) calc(3rem + env(safe-area-inset-bottom));
+    }
+    .info-panel section,
+    .info-panel section[hidden] {
+      display: block;
+      margin-block: 0;
+      padding: 1.1rem 0 1.25rem;
+    }
+    .info-panel section + section {
+      border-top: 2px solid var(--ink);
+    }
+    .info-panel h2 {
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .info-panel h2::before {
+      content: "★";
+      font-size: 0.8rem;
+      margin-right: 0.5rem;
+      color: var(--coral);
+    }
+    .info-panel p {
+      font-size: 1rem;
+    }
+    .playlist-link {
+      min-height: 44px;
+      box-sizing: border-box;
+    }
+  }
 </style>
 </head>
 <body>
@@ -470,6 +648,22 @@
     <p>Welcome to your first dip into the beautiful world we call Country Two Step. In 3 weeks I will teach you all one really needs to know to get out there and wiggle! No prior experience necessary, only an openness to learning by doing and accepting that feeling a little awkward is just part of the joy.</p>
     <p class="sign-off">See y’all soon!</p>
   </div>
+
+  <!-- Phones only (hidden by CSS elsewhere): quick contact capture that posts
+       just the email/phone to the sign-up Google Form -->
+  <section class="quick-signup" aria-labelledby="qs-label">
+    <form id="quick-signup" novalidate>
+      <label id="qs-label" for="qs-contact">Quick Signup:</label>
+      <div class="qs-field">
+        <input id="qs-contact" name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="email or phone" required />
+        <button type="submit" aria-label="Sign up">→</button>
+      </div>
+    </form>
+    <p class="qs-note">I’ve got plenty to say but I know how you New Yorkers can be in a rush so put down your email and I’ll send all the info for when you’ve got a moment.</p>
+    <p class="qs-status" id="qs-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <p class="learn-more"><span aria-hidden="true">↓</span> Learn More <span aria-hidden="true">↓</span></p>
 
   <script src="js/bootcamp.js"></script>
 </body>
