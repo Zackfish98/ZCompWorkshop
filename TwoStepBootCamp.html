@@ -397,6 +397,10 @@
       --t: calc(100vw / 14);
       --strip: var(--t);
       --video-w: calc(var(--t) * 12);
+      /* One size + line height for the Welcome paragraph and the Quick
+         Signup blurb, so the two read as the same text */
+      --phone-copy-size: 0.95rem;
+      --phone-copy-line: 1.5;
     }
     body {
       overflow-x: hidden;
@@ -425,8 +429,8 @@
       font-size: 1.45rem;
     }
     .welcome p {
-      font-size: 0.9rem;
-      line-height: 1.5;
+      font-size: var(--phone-copy-size);
+      line-height: var(--phone-copy-line);
     }
 
     .quick-signup {
@@ -492,8 +496,8 @@
     }
     .qs-note {
       margin: 0.6rem 0 0;
-      font-size: 0.95rem;
-      line-height: 1.45;
+      font-size: var(--phone-copy-size);
+      line-height: var(--phone-copy-line);
     }
     .qs-status {
       margin: 0.5rem 0 0;
