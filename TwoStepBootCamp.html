@@ -381,7 +381,8 @@
 
   /* Phone-only blocks: hidden everywhere else */
   .quick-signup,
-  .learn-more {
+  .learn-more,
+  .end-sign-off {
     display: none;
   }
 
@@ -522,7 +523,22 @@
     }
     .info-panel {
       order: 6;
-      padding: 0.5rem var(--t) calc(3rem + env(safe-area-inset-bottom));
+      padding: 0.5rem var(--t) 0.5rem;
+    }
+    /* "See y'all soon!" moves from the Welcome copy to the very bottom */
+    .welcome .sign-off {
+      display: none;
+    }
+    .end-sign-off {
+      order: 7;
+      display: block;
+      margin: 0;
+      padding: 0.75rem var(--t) calc(2.5rem + env(safe-area-inset-bottom));
+      text-align: center;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.5rem;
     }
     .info-panel section,
     .info-panel section[hidden] {
@@ -578,7 +594,7 @@
       <div class="star-strip-v left" aria-hidden="true"></div>
       <div class="video-box" id="video-box">
         <video autoplay muted loop playsinline aria-hidden="true">
-          <source src="media/bootcamp-dancers.mov" type='video/quicktime; codecs="hvc1"' />
+          <source src="media/bootcamp-dancers.mov?v=2" type='video/quicktime; codecs="hvc1"' />
           <source src="media/bootcamp-dancers.webm" type="video/webm" />
         </video>
       </div>
@@ -664,6 +680,8 @@
   </section>
 
   <p class="learn-more"><span aria-hidden="true">↓</span> Learn More <span aria-hidden="true">↓</span></p>
+
+  <p class="end-sign-off">See y’all soon!</p>
 
   <script src="js/bootcamp.js"></script>
 </body>
