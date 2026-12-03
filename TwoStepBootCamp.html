@@ -401,16 +401,48 @@
          Signup blurb, so the two read as the same text */
       --phone-copy-size: 0.95rem;
       --phone-copy-line: 1.5;
+      /* Text inset: the strip's width plus a small gap so copy never touches it */
+      --pad: calc(var(--t) + 0.6rem);
     }
     body {
       overflow-x: hidden;
       -webkit-text-size-adjust: 100%;
     }
 
+    /* The side strips run the whole length of the page instead of stopping
+       at the video. The video frame is a whole number of tiles tall (11), so
+       the strips' checkerboard rows line up with the horizontal strip under
+       it: the left strip is ink on odd rows (row 11, beside the horizontal
+       strip's first square, is ink), the right strip on even rows. */
     .star-strip-v {
-      display: block;
+      display: none;
+    }
+    body {
+      position: relative;
+    }
+    body::before,
+    body::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
       width: var(--t);
+      z-index: 1;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='80' viewBox='0 0 40 80'%3E%3Crect width='40' height='40' fill='%23191919'/%3E%3Crect y='40' width='40' height='40' fill='%23f8f3e8'/%3E%3Cpath transform='translate(20,20)' d='M0,-13 3.8,-4 13,-4 5.9,1.7 9,10.7 0,5.3 -9,10.7 -5.9,1.7 -13,-4 -3.8,-4Z' fill='%23f8f3e8'/%3E%3Cpath transform='translate(20,60)' d='M0,-13 3.8,-4 13,-4 5.9,1.7 9,10.7 0,5.3 -9,10.7 -5.9,1.7 -13,-4 -3.8,-4Z' fill='%23191919'/%3E%3C/svg%3E");
+      background-repeat: repeat-y;
       background-size: var(--t) calc(var(--t) * 2);
+    }
+    body::before {
+      left: 0;
+      background-position: 0 var(--t);
+    }
+    body::after {
+      right: 0;
+      background-position: 0 0;
+    }
+    .video-frame {
+      height: calc(var(--t) * 11);
     }
     .video-box {
       width: var(--video-w);
@@ -423,7 +455,7 @@
 
     /* Welcome copy: same width as the video between the strips */
     .welcome {
-      padding: 1.1rem var(--t) 0.9rem;
+      padding: 1.1rem var(--pad) 0.9rem;
     }
     .welcome h1 {
       font-size: 1.45rem;
@@ -436,7 +468,7 @@
     .quick-signup {
       order: 4;
       display: block;
-      padding: 0.75rem var(--t) 0;
+      padding: 0.75rem var(--pad) 0;
       text-align: center;
     }
     .quick-signup form {
@@ -448,12 +480,12 @@
     }
     .quick-signup label {
       font-weight: 700;
-      font-size: 1.2rem;
+      font-size: 1.05rem;
     }
     .qs-field {
-      flex: 1 1 10rem;
+      flex: 1 1 11rem;
       display: flex;
-      min-width: 0;
+      min-width: 11rem; /* wrap under the label rather than shrink the hint */
       background: var(--card-bg);
       border: 2px solid var(--ink);
       border-radius: 999px;
@@ -468,7 +500,7 @@
       min-width: 0;
       min-height: 44px;
       box-sizing: border-box;
-      padding: 0 0.9rem;
+      padding: 0 0.6rem;
       border: 0;
       background: none;
       font-family: var(--sans);
@@ -476,14 +508,17 @@
       color: var(--ink);
       outline: none;
     }
+    /* Typed text stays 16px (no iOS zoom); the hint can be smaller so it
+       fits beside the label. The field drops below the label when too narrow. */
     .qs-field input::placeholder {
       color: var(--ink-soft);
+      font-size: 14px;
     }
     .qs-field button {
       -webkit-appearance: none;
       appearance: none;
       padding: 0;
-      width: 48px;
+      width: 44px;
       border: 0;
       border-left: 2px solid var(--ink);
       background: var(--ink);
@@ -515,7 +550,7 @@
       order: 5;
       display: block;
       margin: 0;
-      padding: 1.4rem var(--t) 0.5rem;
+      padding: 1.4rem var(--pad) 0.5rem;
       text-align: center;
       font-weight: 700;
       font-size: 1.4rem;
@@ -527,7 +562,7 @@
     }
     .info-panel {
       order: 6;
-      padding: 0.5rem var(--t) 0.5rem;
+      padding: 0.5rem var(--pad) 0.5rem;
     }
     /* "See y'all soon!" moves from the Welcome copy to the very bottom */
     .welcome .sign-off {
@@ -537,7 +572,7 @@
       order: 7;
       display: block;
       margin: 0;
-      padding: 0.75rem var(--t) calc(2.5rem + env(safe-area-inset-bottom));
+      padding: 0.75rem var(--pad) calc(2.5rem + env(safe-area-inset-bottom));
       text-align: center;
       font-family: var(--serif);
       font-style: italic;
